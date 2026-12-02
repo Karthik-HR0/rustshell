@@ -1,0 +1,73 @@
+# rustshell configuration
+# Copy to ~/.config/rustshell/config.toml  (or: rustshell print-config > ~/.config/rustshell/config.toml)
+# Every key is optional; missing keys fall back to the defaults shown here.
+
+[font]
+family = ""                          # empty = auto (Inter / Noto Sans / DejaVu Sans ...)
+size = 13.0
+icon_family = "Symbols Nerd Font"    # any Nerd Font; if missing, text labels are used instead
+fallback = []                        # extra fallback families, e.g. ["Noto Sans CJK JP"] (costs RAM)
+
+[theme]                              # #rrggbb or #rrggbbaa
+bg = "#1e1e2ef2"
+fg = "#cdd6f4"
+dim = "#7f849c"
+surface = "#313244"
+accent = "#89b4fa"
+accent_fg = "#11111b"
+warn = "#f9e2af"
+urgent = "#f38ba8"
+good = "#a6e3a1"
+radius = 10.0
+
+[bar]
+enabled = true
+position = "top"                     # "top" | "bottom"
+height = 34
+margin = 0                           # >0 gives a floating bar
+radius = 0.0                         # corner radius of the bar itself
+padding = 8
+gap = 6
+pills = true                         # draw module backgrounds
+outputs = []                         # empty = all outputs, or ["eDP-1", "DP-2"]
+# modules: workspaces window clock cpu memory brightness volume network battery tray
+left = ["workspaces", "window"]
+center = ["clock"]
+right = ["tray", "cpu", "memory", "brightness", "volume", "network", "battery"]
+clock_format = "%a %d %b  %H:%M"     # strftime
+title_max = 420                      # max width (px) of the window title
+refresh_ms = 2000                    # polling interval for cpu/mem/clock (the only periodic wakeup)
+cpu_warn = 85
+battery_warn = 20
+tray = true                          # run the StatusNotifier tray host
+
+[launcher]
+enabled = true
+width = 640
+row_height = 40
+max_rows = 8
+input_height = 48
+padding = 12
+show_icons = true
+show_comments = true
+
+[notifications]
+enabled = true                       # becomes org.freedesktop.Notifications (stop mako/dunst first)
+position = "top-right"               # top-left | top-right | bottom-left | bottom-right
+width = 360
+margin = 12
+gap = 8
+max_visible = 5
+max_body_lines = 4
+default_timeout_ms = 6000
+critical_timeout_ms = 0              # 0 = critical notifications stay until dismissed
+show_icons = true
+
+[commands]
+terminal = "foot"
+volume_up = "wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+"
+volume_down = "wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%-"
+volume_mute = "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+volume_ui = "pavucontrol"
+brightness_up = "brightnessctl set 5%+"
+brightness_down = "brightnessctl set 5%-"

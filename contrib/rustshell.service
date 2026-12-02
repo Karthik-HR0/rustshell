@@ -1,0 +1,13 @@
+[Unit]
+Description=rustshell desktop shell
+PartOf=graphical-session.target
+After=graphical-session.target
+Requisite=graphical-session.target
+
+[Service]
+ExecStart=%h/.cargo/bin/rustshell
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=niri.service

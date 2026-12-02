@@ -1,0 +1,9 @@
+// Add to ~/.config/niri/config.kdl
+
+spawn-at-startup "rustshell"
+
+binds {
+    Mod+Space { spawn "rustshell" "msg" "launcher"; }   // app launcher
+    Mod+N     { spawn "rustshell" "msg" "dnd"; }        // toggle do-not-disturb
+    Mod+Shift+N { spawn "rustshell" "msg" "clear"; }    // dismiss all notifications
+}

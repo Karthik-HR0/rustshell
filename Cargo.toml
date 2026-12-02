@@ -1,0 +1,31 @@
+[package]
+name = "rustshell"
+version = "0.1.0"
+edition = "2021"
+description = "A lightweight, native-Rust desktop shell for niri: bar, launcher, notifications, tray"
+license = "MIT"
+rust-version = "1.75"
+
+[dependencies]
+smithay-client-toolkit = "=0.19.2"
+wayland-client = "0.31"
+calloop = "0.13"
+calloop-wayland-source = "0.3"
+tiny-skia = "0.11"
+fontdue = "0.9"
+fontdb = "0.21"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
+zbus = "4"
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true
+
+[features]
+default = []
